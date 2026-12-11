@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { allocateCouponDiscount, suggestedCampaignCode, normalizeCouponText } from '../../shared/domain.mjs';
 import { validApiResponse } from '../../shared/response-contracts.mjs';
+import { normalizeCampaignCode } from '../../api/modules/campaigns/validation.mjs';
 test('discount allocation preserves input order and resolves ties by variant and size',()=>{
  const items=[{variantId:2,size:'M',quantity:3,unitDiscountCents:1000},{variantId:1,size:'G',quantity:2,unitDiscountCents:1000},{variantId:3,size:'P',quantity:1,unitDiscountCents:1500}];
  assert.deepEqual(allocateCouponDiscount(items,4),[1,2,1]);
@@ -12,6 +13,14 @@ test('discount allocation preserves input order and resolves ties by variant and
 test('campaign code uses the same normalization and injected year',()=>{
  assert.equal(suggestedCampaignCode('Engenharia da Computação',2026),'MENDES-EC-26');
  assert.equal(suggestedCampaignCode('',2026),'MENDES-TURMA-26');
+});
+test('campaign codes accept simple words while preserving the legacy format',()=>{
+ assert.equal(normalizeCampaignCode(' aurora '),'AURORA');
+ assert.equal(normalizeCampaignCode('bict25'),'BICT25');
+ assert.equal(normalizeCampaignCode(' mendes-turma-26 '),'MENDES-TURMA-26');
+ for(const code of ['', 'duas palavras', 'ação', '-AURORA', 'AURORA-', 'A--B', 'A'.repeat(41)]) {
+  assert.throws(()=>normalizeCampaignCode(code), error=>error.code==='INVALID_CAMPAIGN_CODE');
+ }
 });
 test('critical responses reject missing fields and invalid types, accept additive fields',()=>{
  assert.equal(validApiResponse('/orders','POST',{order:{number:'CM-1',totalCents:5000,paymentStatus:'pending',extra:true}}),true);

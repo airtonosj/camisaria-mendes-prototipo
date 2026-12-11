@@ -21,7 +21,7 @@ export function InformationStep({campaignName, setCampaignName, isPublic, setIsP
                     <summary><span><strong>Opções avançadas</strong><small>Subtítulo e código de acesso</small></span><span className="material-symbols-rounded" aria-hidden="true">expand_more</span></summary>
                     <div>
                       <label className="campaign-field"><span>Subtítulo</span><input value={subtitle} onChange={(event) => setSubtitle(event.target.value)} placeholder="Campanha exclusiva para os alunos da turma" maxLength={255} /><small>Aparece abaixo do nome na página do aluno. Pode ficar vazio.</small></label>
-                      <label className="campaign-field"><span>Código da campanha</span><input value={campaignCodeInput} onChange={(event) => setCampaignCodeInput(event.target.value.toUpperCase())} placeholder={suggestCode(campaignName)} autoCapitalize="characters" spellCheck={false} disabled={Boolean(editing)} /><small>{editing ? "O código não muda depois de criado." : <>Deixe vazio para gerar automaticamente <b>{suggestCode(campaignName)}</b>.</>}</small></label>
+                      <label className="campaign-field"><span>Código da campanha</span><input value={campaignCodeInput} onChange={(event) => setCampaignCodeInput(event.target.value.toUpperCase())} placeholder={suggestCode(campaignName)} autoCapitalize="characters" spellCheck={false} disabled={Boolean(editing)} /><small>{editing ? "O código não muda depois de criado." : <>Você pode usar um código simples, como AURORA ou BICT25, ou deixar vazio para gerar <b>{suggestCode(campaignName)}</b>.</>}</small></label>
                     </div>
                   </details>
                 </section>); }

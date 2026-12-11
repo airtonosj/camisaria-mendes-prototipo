@@ -495,7 +495,7 @@ export function PrivateCampaignPage({ campaign, resumePayment, initialCouponCode
             <section className="campaign-choice-stage campaign-color-stage">
               <div className="campaign-stage-heading"><h2>2. Escolha a cor</h2><span>{availableColors.length} {availableColors.length === 1 ? "opção" : "opções"}</span></div>
               <div className="campaign-color-options" role="radiogroup" aria-label={`Cor da camiseta ${selectedModel.name}`}>{availableColors.map((item) => <label className={selectedColor.name === item.name ? "is-selected" : ""} key={item.name}><input type="radio" name="color" checked={selectedColor.name === item.name} onChange={() => { setColor(item.name); setCartMessage(""); }} /><i style={{ backgroundColor: item.hex }} /><span>{item.name}</span><span className="material-symbols-rounded" aria-hidden="true">check</span></label>)}</div>
-              <p className="campaign-color-note">A arte permanece fixa; a cor escolhida será aplicada à peça.</p>
+              <p className="campaign-color-note">A arte pode variar conforme a cor escolhida.</p>
             </section>
             <section className="campaign-choice-stage campaign-size-stage" id="size-guide">
               <div className="campaign-stage-heading"><h2>3. Escolha o tamanho</h2><button type="button" aria-expanded={showSizeGuide} aria-controls="campaign-size-guide-table" onClick={() => setShowSizeGuide((value) => !value)}>{showSizeGuide ? "Fechar tabela" : "Qual o meu tamanho?"}</button></div>

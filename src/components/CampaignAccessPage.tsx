@@ -31,7 +31,7 @@ export function CampaignAccessPage({ invalidCampaignCode }: { invalidCampaignCod
         </div>
         <form className="access-form" onSubmit={submit}>
           <label htmlFor="access-code">Código da campanha</label>
-          <input id="access-code" value={code} onChange={(event) => { setCode(event.target.value); setError(""); }} placeholder="Ex.: MENDES-ENG-26" autoComplete="off" autoCapitalize="characters" spellCheck="false" autoFocus />
+          <input id="access-code" value={code} onChange={(event) => { setCode(event.target.value); setError(""); }} placeholder="Ex.: AURORA ou BICT25" autoComplete="off" autoCapitalize="characters" spellCheck="false" autoFocus />
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="primary-action" type="submit">Acessar campanha<span className="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button>
           <div className="access-divider"><span />ou<span /></div>

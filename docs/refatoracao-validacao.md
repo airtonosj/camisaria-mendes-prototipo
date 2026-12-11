@@ -89,3 +89,10 @@ Gates finais completos aprovados em MySQL 8.0.46 e MariaDB 11.8.9, sequencialmen
 Release candidata baseada em `4ba0c7e401e3ce758425f43b24d80b458cd141ec` (versão em produção antes desta publicação, schema `027_sales_metrics`). Escopo: migração `030_public_campaigns`, opção de visibilidade no painel, catálogo paginado com fotos de venda, navegação pública e HTML/sitemap para buscadores. Campanhas existentes continuam privadas por padrão. O usuário confirmou backup atual do banco de dados e dos uploads antes da ativação.
 
 Gate local `npm.cmd run check:release` em MySQL 8.0.46 com banco `_test` e provedores falsos: tipos e lint aprovados, 35 testes unitários, 12 suítes de integração, build de produção e 48 jornadas desktop/celular aprovados. A CI remota será conferida após o push. `dist/version.json` local identifica `4ba0c7e401e3ce758425f43b24d80b458cd141ec`, `dirty: true`, `builtAt: 2026-10-28T11:46:06.918Z`; o commit e o artefato publicados deverão ser conferidos separadamente. Não houve compra, envio ou alteração de campanha real nos testes.
+
+## Campanha: códigos simples e texto por cor (11/12/2026)
+
+- Base candidata: `b933f38dea60585dd9e08241b120f70b70a15342` (`codex/estabilizacao-operacional`). Escopo isolado em cinco arquivos: validação dos códigos, mensagens do painel e acesso, observação no checkout e regressão unitária.
+- Códigos aceitos: palavras alfanuméricas e partes separadas por hífen, normalizadas para maiúsculas, até 40 caracteres. Formatos antigos mantidos; sem migration ou mudança nos contratos/URLs.
+- Verificações locais: `npm.cmd run check:release` aprovado — tipos, lint, 35 unitários, 11 integrações, build e 44 jornadas desktop/celular. Banco MySQL 8.0.46 terminado em `_test`; provedores falsos. `dist/version.json` gerado antes do commit e deve ser regenerado depois dele.
+- Backup atual de banco e uploads da Hostinger confirmado pelo usuário em 11/12/2026. CI remota pendente. Conferir o commit/health publicados após a ativação.

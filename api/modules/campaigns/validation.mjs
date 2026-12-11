@@ -2,8 +2,10 @@ import { ApiError } from "../../http/response.mjs";
 
 export function normalizeCampaignCode(value) {
   const code = String(value ?? "").trim().toUpperCase();
-  if (!/^MENDES-[A-Z0-9-]{2,32}$/.test(code)) {
-    throw new ApiError(422, "INVALID_CAMPAIGN_CODE", "Use um código no formato MENDES-TURMA-26.");
+  // Códigos antigos continuam válidos. Os novos também podem ser palavras
+  // simples, sem espaços, acentos ou pontuação que complique URLs e buscas.
+  if (!/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(code) || code.length > 40) {
+    throw new ApiError(422, "INVALID_CAMPAIGN_CODE", "Use até 40 letras ou números; hífens são permitidos entre partes.");
   }
   return code;
 }
