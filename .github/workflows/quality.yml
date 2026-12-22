@@ -44,6 +44,27 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Authenticate with the MySQL test container's public key
+        if: matrix.database == 'mysql-8.0'
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import mysql from 'mysql2/promise';
+          import { testEnvironment } from './tests/test-environment.mjs';
+
+          // Read the key directly from the test container for the first caching_sha2_password login.
+          const env = testEnvironment();
+          const serverPublicKey = execFileSync('docker', [
+            'exec', process.env.MYSQL_CONTAINER, 'cat', '/var/lib/mysql/public_key.pem',
+          ]);
+          const connection = await mysql.createConnection({
+            host: env.DB_HOST, port: Number(env.DB_PORT), user: env.DB_USER,
+            password: env.DB_PASSWORD, serverPublicKey,
+          });
+          await connection.end();
+          NODE
       - run: npm run check:release
       - uses: actions/upload-artifact@v4
         if: failure()
