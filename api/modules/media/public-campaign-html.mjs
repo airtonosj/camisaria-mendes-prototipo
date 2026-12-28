@@ -35,6 +35,7 @@ function schema(base, href, page, products) {
   const site = base + '/#site';
   const graph = [
     { '@type': 'Organization', '@id': org, name: 'Camisaria Mendes', url: base + '/', telephone: phone,
+      address: { '@type': 'PostalAddress', addressLocality: 'São Luís', addressRegion: 'MA', addressCountry: 'BR' },
       logo: new URL('/logo-mendes.webp', base).href,
       sameAs: ['https://www.instagram.com/camisariamendes/'],
       description: home.introduction, contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: whatsapp, telephone: phone } },

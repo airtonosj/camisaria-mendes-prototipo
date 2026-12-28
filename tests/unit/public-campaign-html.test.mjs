@@ -53,3 +53,12 @@ test('public documents isolate private data and escape campaign text in every fo
     assert.match(result.html, /noindex/);
   }
 });
+
+test('organization publishes only the approved locality in its postal address', async () => {
+  const { frontendDocument } = await import('../../api/modules/media/public-campaign-html.mjs');
+  const { html } = await frontendDocument(shell, '/', 'https://camisaria.example');
+  const graph = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  assert.deepEqual(graph.find(node => node['@type'] === 'Organization').address, {
+    '@type': 'PostalAddress', addressLocality: 'São Luís', addressRegion: 'MA', addressCountry: 'BR',
+  });
+});
