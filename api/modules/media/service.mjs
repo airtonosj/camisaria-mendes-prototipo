@@ -8,8 +8,8 @@ import { ApiError, readBinary } from "../../http/response.mjs";
 import { requireStaff } from "../../http/auth.mjs";
 import { config } from "../../config.mjs";
 import { getCampaign } from "../campaigns/service.mjs";
-import { campaignPreviewHtml, campaignShareSource, renderShareImage } from "./campaign-preview.mjs";
-import { publicCampaignDocumentHtml } from './public-campaign-html.mjs';
+import { campaignShareSource, renderShareImage } from "./campaign-preview.mjs";
+import { frontendDocument } from './public-campaign-html.mjs';
 
 export async function listSizes() {
   const [rows] = await pool.execute(
@@ -243,13 +243,24 @@ export async function serveFrontend(request, response, requestPath) {
   }
 
   const extension = path.extname(filePath).toLowerCase();
+  let status = 200;
+  let markdown = false;
   if (filePath === path.join(frontendDirectory, "index.html")) {
-    const previewed = await campaignPreviewHtml(file.toString("utf8"), request.url, config.publicAppUrl, getCampaign);
-    file = Buffer.from(await publicCampaignDocumentHtml(previewed, request.url, config.publicAppUrl));
+    const document = await frontendDocument(file.toString("utf8"), request.url, config.publicAppUrl, getCampaign);
+    status = document.status ?? 200;
+    if (document.markdown) {
+      response.setHeader("Link", '</llms.txt>; rel="alternate"; type="text/plain"');
+      response.appendHeader("Vary", "Accept");
+      markdown = (request.headers.accept ?? "").split(",").some(item =>
+        /^text\/markdown(?:\s*;|$)/i.test(item.trim()) && !/;\s*q=0(?:\.0*)?(?:;|$)/i.test(item));
+    } else {
+      response.setHeader("X-Robots-Tag", "noindex");
+    }
+    file = Buffer.from(markdown ? document.markdown : document.html);
   }
   const immutableAsset = relativeToFrontend.startsWith(`assets${path.sep}`);
-  response.writeHead(200, {
-    "Content-Type": frontendContentTypes.get(extension) || "application/octet-stream",
+  response.writeHead(status, {
+    "Content-Type": markdown ? "text/markdown; charset=utf-8" : frontendContentTypes.get(extension) || "application/octet-stream",
     "Content-Length": file.length,
     "Cache-Control": immutableAsset ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",

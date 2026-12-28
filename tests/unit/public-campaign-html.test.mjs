@@ -27,3 +27,29 @@ test('browser accepts the public catalog response and rejects incomplete items',
   assert.equal(validApiResponse('/campaigns/public?pagina=1', 'GET', payload), true);
   assert.equal(validApiResponse('/campaigns/public?pagina=1', 'GET', { ...payload, campaigns: [{ code: 'TURMA-1' }] }), false);
 });
+
+test('public documents isolate private data and escape campaign text in every format', async () => {
+  const { frontendDocument } = await import('../../api/modules/media/public-campaign-html.mjs');
+  const base = 'https://camisaria.example';
+  const campaign = {
+    title: '</script><script>bad()</script>', code: 'ABC', phase: 'receiving_orders',
+    deadlineAt: '2099-01-01', representativeWhatsapp: 'PRIVATE_CONTACT',
+    variants: [{ model: { name: 'Tradicional', code: 'T' }, color: { name: 'Azul' }, unitPriceCents: 4590 }],
+  };
+  const load = async () => campaign;
+  const hidden = await frontendDocument(shell, '/?campanha=ABC', base, load);
+  assert.match(hidden.html, /noindex/);
+  assert.equal(hidden.markdown, undefined);
+  campaign.isPublic = true;
+  const doc = await frontendDocument(shell, '/?campanha=ABC&utm_source=tracking', base, load);
+  assert.doesNotMatch(doc.html + doc.markdown, /PRIVATE_CONTACT|<script>bad|utm_source/);
+  assert.match(doc.markdown, /45,90/);
+  const graph = JSON.parse(doc.html.match(/application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find(n => n['@type'] === 'Product').offers.price, '45.90');
+  for (const query of ['retomar=SECRET', 'cupom=SECRET', 'pedido=SECRET']) {
+    const result = await frontendDocument(shell, '/?campanha=ABC&' + query, base, load);
+    assert.equal(result.markdown, undefined);
+    assert.doesNotMatch(result.html, /SECRET|ld\+json/);
+    assert.match(result.html, /noindex/);
+  }
+});

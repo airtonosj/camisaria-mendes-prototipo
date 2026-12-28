@@ -1,3 +1,4 @@
+import { llmsText, publicPaths } from '../modules/media/public-campaign-html.mjs';
 import { emailHistory } from "../email-history.mjs";
 
 import { deleteSession, resolvePasswordResetToken, resolveSession } from "../auth.mjs";
@@ -75,16 +76,23 @@ export async function route(request, response) {
     return;
   }
   if (await enforceLicenseState(request, response, requestUrl, path)) return;
-  if (request.method === 'GET' && path === '/robots.txt') {
-    const sitemap = new URL('/sitemap.xml', config.publicAppUrl);
+  const readDocument = request.method === 'GET' || request.method === 'HEAD';
+  if (readDocument && path === '/llms.txt') {
     response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
-    response.end(`User-agent: *\nAllow: /\nSitemap: ${sitemap.href}\n`);
+    response.end(llmsText(config.publicAppUrl));
     return;
   }
-  if (request.method === 'GET' && path === '/sitemap.xml') {
+  if (readDocument && path === '/robots.txt') {
+    const sitemap = new URL('/sitemap.xml', config.publicAppUrl);
+    response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+    response.end(`User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: ${sitemap.href}\n`);
+    return;
+  }
+  if (readDocument && path === '/sitemap.xml') {
     const base = new URL(config.publicAppUrl);
-    const urls = [new URL('/', base), new URL('/campanhas', base)];
+    const urls = publicPaths.map(pathname => new URL(pathname, base));
     for (const code of await publicCampaignSitemap()) {
+      if (urls.length >= 50000) break;
       const url = new URL('/', base);
       url.searchParams.set('campanha', code);
       urls.push(url);

@@ -6,7 +6,7 @@ import { CampaignAccessPage } from "./components/CampaignAccessPage";
 import { LandingPage } from "./components/LandingPage";
 import { PublicCampaignListing } from './components/PublicCampaigns';
 const OrderTrackingPage = lazy(() => import('./components/OrderTrackingPage').then(m => ({ default:m.OrderTrackingPage })));
-import { PoliciesPage } from "./components/PoliciesPage";
+import { InformationPage, PoliciesPage } from "./components/PoliciesPage";
 const PrivateCampaignPage = lazy(() => import('./components/PrivateCampaignPage').then(m => ({ default:m.PrivateCampaignPage })));
 const ResetPasswordPage = lazy(() => import('./components/ResetPasswordPage').then(m => ({ default:m.ResetPasswordPage })));
 import { DEMO_CAMPAIGNS_STORAGE_KEY, privateCampaigns, privateCodeAliases } from "./data";
@@ -103,7 +103,8 @@ function AppRoutes() {
     return <ResetPasswordPage token={params.get("token") ?? ""} />;
   }
 
-  if (route === "politica-privacidade") return <PoliciesPage kind="privacy" />;
+  if (path === '/sobre' || path === '/contato' || path === '/termos') return <InformationPage path={path} />;
+  if (path === '/privacidade' || route === "politica-privacidade") return <PoliciesPage kind="privacy" />;
   if (route === "politica-trocas") return <PoliciesPage kind="exchanges" />;
   if (route === "politica-atendimento") return <PoliciesPage kind="support" />;
 
