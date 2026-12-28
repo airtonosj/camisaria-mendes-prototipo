@@ -26,6 +26,6 @@ test('public pages are readable without scripts and negotiate Markdown', async (
     await page.goto(path);
     await expect(page.locator('.policy-header')).toBeVisible();
     await expect(page.locator('h1')).toHaveCount(1);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    expect(await page.locator('html').evaluate(element => element.scrollWidth <= element.clientWidth)).toBeTruthy();
   }
 });
