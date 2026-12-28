@@ -2,6 +2,14 @@ import { test, expect } from '@playwright/test';
 
 test('public pages are readable without scripts and negotiate Markdown', async ({ request, page }) => {
   const map = await (await request.get('/sitemap.xml')).text();
+  expect(map.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(map.match(/<loc>/g).length);
+  const responseHome = await request.get('/');
+  const home = await responseHome.text();
+  const graph = JSON.parse(home.match(/application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  const org = graph.find(node => node['@type'] === 'Organization');
+  expect(org.sameAs).toContain('https://www.instagram.com/camisariamendes/');
+  expect(org.logo).toBe(new URL('/logo-mendes.webp', responseHome.url()).href);
+  expect((await request.get('/logo-mendes.webp')).headers()['content-type']).toContain('image/webp');
   const guide = await request.get('/llms.txt');
   expect(guide.headers()['content-type']).toContain('text/plain');
   expect(await guide.text()).toMatch(/^# Camisaria Mendes\n\n> /);

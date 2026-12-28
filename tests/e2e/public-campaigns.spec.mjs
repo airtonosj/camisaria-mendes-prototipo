@@ -24,7 +24,7 @@ test('public campaigns use the sale photo, appear in navigation and remain crawl
     expect((await catalog.json()).campaigns.find((item) => item.code === 'MENDES-ENG-26').imageUrl).toBe(`/uploads/${photoName}`);
     const html = await (await request.get('/campanhas')).text();
     expect(html).toContain('href="http://127.0.0.1:4186/?campanha=MENDES-ENG-26"');
-    expect((await (await request.get('/sitemap.xml')).text())).toContain('MENDES-ENG-26');
+    expect((await (await request.get('/sitemap.xml')).text())).toMatch(/MENDES-ENG-26<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 
     await page.goto('/');
     if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Abrir menu' }).click();

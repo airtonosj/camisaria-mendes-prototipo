@@ -90,14 +90,20 @@ export async function route(request, response) {
   }
   if (readDocument && path === '/sitemap.xml') {
     const base = new URL(config.publicAppUrl);
-    const urls = publicPaths.map(pathname => new URL(pathname, base));
-    for (const code of await publicCampaignSitemap()) {
+    // Update on meaningful public page revisions, never on each crawl or rebuild.
+    const revision = '2026-12-28';
+    const urls = publicPaths.map(pathname => ({ url: new URL(pathname, base), lastmod: revision }));
+    const catalog = urls.find(entry => entry.url.pathname === '/campanhas');
+    for (const { code, lastmod } of await publicCampaignSitemap()) {
       if (urls.length >= 50000) break;
       const url = new URL('/', base);
       url.searchParams.set('campanha', code);
-      urls.push(url);
+      urls.push({ url, lastmod });
+      if (lastmod > catalog.lastmod) catalog.lastmod = lastmod;
     }
-    const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url.href.replace(/&/g, '&amp;')}</loc></url>`).join('')}</urlset>`;
+    const entries = urls.map(({ url, lastmod }) =>
+      '<url><loc>' + url.href.replace(/&/g, '&amp;') + '</loc><lastmod>' + lastmod + '</lastmod></url>');
+    const xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries.join('') + '</urlset>';
     response.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache' });
     response.end(xml);
     return;

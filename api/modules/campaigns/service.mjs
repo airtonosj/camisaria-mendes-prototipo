@@ -272,7 +272,7 @@ export async function publicCampaignCatalog({ page = 1, search = '', limit = 12 
 
 export async function publicCampaignSitemap() {
   const [rows] = await queries.publicCampaignSitemap(pool);
-  return rows.map((row) => row.code);
+  return rows.map(({ code, lastmod }) => ({ code, lastmod }));
 }
 
 export async function listCampaigns() {

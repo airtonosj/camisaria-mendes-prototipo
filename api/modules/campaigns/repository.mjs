@@ -114,7 +114,7 @@ export function countPublicCampaigns(executor, term) {
 }
 
 export function publicCampaignSitemap(executor) {
-  return executor.query(`SELECT code FROM campaigns
+  return executor.query(`SELECT code, DATE_FORMAT(updated_at, '%Y-%m-%d') AS lastmod FROM campaigns
     WHERE is_public = TRUE AND phase = 'receiving_orders' AND deadline_at >= UTC_TIMESTAMP(3)
     ORDER BY id DESC LIMIT 49998`);
 }
