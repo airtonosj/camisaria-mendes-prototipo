@@ -1,0 +1,132 @@
+{
+  "/sobre": {
+    "kicker": "Sobre nós",
+    "title": "Sobre a Camisaria Mendes",
+    "introduction": "Criamos camisetas personalizadas para turmas, cursos e formandos.",
+    "sections": [
+      [
+        "Da ideia à camiseta",
+        "O representante conversa com a camisaria pelo WhatsApp para definir a identidade da turma e os modelos da campanha."
+      ],
+      [
+        "Uma campanha para a turma",
+        "Cada participante acessa o link compartilhado, escolhe modelo, cor e tamanho e acompanha o próprio pedido."
+      ]
+    ]
+  },
+  "/contato": {
+    "kicker": "Atendimento",
+    "title": "Contato com a Camisaria Mendes",
+    "introduction": "Fale com a equipe pelo WhatsApp para criar uma campanha ou tirar dúvidas sobre um pedido.",
+    "sections": [
+      [
+        "Quer criar uma campanha?",
+        "Conte qual é a sua turma e quais modelos vocês têm em mente."
+      ],
+      [
+        "Já fez um pedido?",
+        "Tenha em mãos o código da compra e o WhatsApp usado no pedido para facilitar o atendimento."
+      ]
+    ]
+  },
+  "/termos": {
+    "kicker": "Como comprar",
+    "title": "Termos de uso e compra",
+    "introduction": "Veja como acessar uma campanha, conferir seu pedido e consultar as políticas da Camisaria Mendes.",
+    "sections": [
+      [
+        "Acesso à campanha",
+        "Campanhas abertas aparecem no catálogo. Para acessar uma campanha privada, use o código ou link enviado pelo representante."
+      ],
+      [
+        "Pedido e pagamento",
+        "Confira o modelo, a cor, o tamanho, a quantidade e o valor antes de pagar. A confirmação depende da resposta do provedor de pagamento."
+      ],
+      [
+        "Entrega e atendimento",
+        "Consulte as instruções da sua campanha para a retirada. As políticas abaixo detalham o atendimento, as trocas, os reembolsos e o tratamento dos dados."
+      ]
+    ]
+  },
+  "/privacidade": {
+    "kicker": "Transparência e LGPD",
+    "title": "Política de privacidade",
+    "introduction": "Este aviso explica, em linguagem direta, quais dados usamos para receber, confirmar, produzir e entregar os pedidos da Camisaria Mendes.",
+    "sections": [
+      [
+        "1. Quem trata os dados",
+        "A Camisaria Mendes é responsável pelos dados usados neste site e no atendimento dos pedidos. Solicitações sobre privacidade podem ser enviadas pelo canal de atendimento indicado nesta página."
+      ],
+      [
+        "2. Dados utilizados",
+        "Tratamos nome, WhatsApp, e-mail, código do pedido, campanha, modelo, cor, tamanho, quantidade, valor e situação de pagamento e entrega. O servidor também pode registrar endereço IP, data, horário e informações técnicas necessárias à segurança e ao diagnóstico."
+      ],
+      [
+        "3. Para que usamos",
+        "Os dados são usados para executar a compra, identificar o pagamento, enviar confirmação, produzir e entregar as camisetas, permitir o acompanhamento, prestar atendimento, prevenir fraude e cumprir obrigações legais e contábeis."
+      ],
+      [
+        "4. Compartilhamento",
+        "Compartilhamos somente o necessário com a InfinitePay para processar Pix ou cartão, com serviços de hospedagem e e-mail e, quando necessário à retirada, com o representante responsável pela campanha. Não vendemos dados pessoais."
+      ],
+      [
+        "5. Guarda e segurança",
+        "Os registros são mantidos pelo tempo necessário à operação, à defesa de direitos e às obrigações legais. Aplicamos controle de acesso, conexão segura, registros de operação e backups; nenhum sistema, porém, elimina integralmente todos os riscos."
+      ],
+      [
+        "6. Direitos do titular",
+        "Você pode pedir confirmação de tratamento, acesso, correção, informações sobre compartilhamento e, quando aplicável, oposição, revogação ou eliminação. Podemos conservar dados quando houver obrigação legal ou necessidade legítima de defesa de direitos."
+      ]
+    ]
+  },
+  "/?rota=politica-trocas": {
+    "kicker": "Compras pela internet",
+    "title": "Política de troca, cancelamento e reembolso",
+    "introduction": "Estas regras organizam solicitações de ajuste, desistência, defeito, cancelamento e devolução de valores sem reduzir os direitos garantidos pelo Código de Defesa do Consumidor.",
+    "sections": [
+      [
+        "1. Antes do encerramento da campanha",
+        "Peça correções de modelo, cor ou tamanho assim que perceber o erro. Enquanto a campanha ainda recebe pedidos e a produção não começou, a camisaria verificará a alteração sem custo, conforme disponibilidade."
+      ],
+      [
+        "2. Direito de arrependimento",
+        "Compras realizadas fora do estabelecimento podem ser canceladas no prazo legal de 7 dias, contado da contratação ou do recebimento, conforme o caso. A solicitação deve identificar o pedido; os valores pagos serão devolvidos pelo meio operacional disponível."
+      ],
+      [
+        "3. Produto personalizado e produção coletiva",
+        "As camisetas são produzidas para uma campanha específica. Depois do início da produção, trocas por preferência de tamanho, modelo ou cor dependem de disponibilidade. Isso não afasta o direito de arrependimento aplicável nem os direitos relacionados a defeito, erro da camisaria ou oferta descumprida."
+      ],
+      [
+        "4. Defeito ou divergência",
+        "Envie o código do pedido, a descrição do problema e fotos que permitam a análise. A camisaria orientará correção, troca, nova produção, abatimento ou reembolso conforme a situação e os prazos legais."
+      ],
+      [
+        "5. Reembolso",
+        "O estorno é solicitado pela camisaria na InfinitePay. Em Pix, o prazo depende da conclusão do procedimento financeiro; no cartão, o crédito pode aparecer conforme o ciclo e as regras do banco emissor. A camisaria registra a referência do estorno e mantém o pedido consultável como cancelado."
+      ]
+    ]
+  },
+  "/?rota=politica-atendimento": {
+    "kicker": "Fale com a camisaria",
+    "title": "Política de atendimento",
+    "introduction": "O atendimento identifica cada solicitação pelo código do pedido e acompanha o caso até uma resposta conclusiva.",
+    "sections": [
+      [
+        "1. Canal oficial",
+        "O atendimento ao cliente é realizado pelo WhatsApp oficial da Camisaria Mendes. Nunca envie senha, código de autenticação ou dados completos do cartão."
+      ],
+      [
+        "2. Como abrir uma solicitação",
+        "Informe o código do pedido, o WhatsApp usado na compra e um resumo objetivo. Para troca ou defeito, anexe fotos; para pagamento, envie apenas o comprovante permitido, sem expor dados financeiros desnecessários."
+      ],
+      [
+        "3. Acompanhamento",
+        "Pedidos também podem ser consultados pelo código e WhatsApp na página de acompanhamento. Casos de pagamento, cancelamento, reembolso ou divergência de produção recebem análise individual e resposta pelo canal oficial."
+      ],
+      [
+        "4. Privacidade no atendimento",
+        "Usamos as informações recebidas para localizar e resolver a solicitação. O titular pode exercer seus direitos de privacidade pelo mesmo canal, identificando o pedido ou a relação mantida com a camisaria."
+      ]
+    ]
+  }
+}
